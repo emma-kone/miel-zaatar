@@ -38,7 +38,7 @@ export function Moities({ taille, setTaille }: { taille: Taille; setTaille: (t: 
 
       <div className="relative mx-auto aspect-[1/1.3] w-[min(100%,25rem)] overflow-hidden [mask-image:linear-gradient(transparent,#000_14%_86%,transparent)]">
         {COTES.map(({ nom, coupe }, cote) => (
-          <div key={nom} className="absolute inset-0 transition-transform duration-500 motion-reduce:transition-none" style={{ clipPath: coupe, transform: `translateX(${reunies || identiques ? 0 : cote ? 1.5 : -1.5}%)` }}>
+          <div key={nom} className="absolute inset-0 transition-transform duration-500 motion-reduce:transition-none" style={{ clipPath: coupe, transform: `translateX(${reunies || identiques ? 0 : cote ? 0.3 : -0.3}%)` }}>
             {[-1, 0, 1].map(d => {
               const rang = rangs[cote] + d
               return (

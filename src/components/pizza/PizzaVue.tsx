@@ -1,9 +1,18 @@
 import { useEffect, useRef } from 'react'
 import type { Garniture, Recette } from '@/constants/pizzas'
-import { dessinerPizza, DUREE_CHUTE, images } from '@/utils/pizza'
+import { dessinerPizza, DUREE_CHUTE, ENTIERES, images, reconnaitre } from '@/utils/pizza'
 
-/** Une pizza vue de dessus, composée avec les vrais ingrédients de sa recette. Avec `anime`, chaque ajout tombe dessus. */
-export function PizzaVue({ recette, anime = false, className = '' }: { recette: Recette; anime?: boolean; className?: string }) {
+type Props = { recette: Recette; anime?: boolean; className?: string }
+
+/** Une pizza vue de dessus : l'image entière pour une recette de la carte, sinon composée ingrédient par ingrédient. Avec `anime`, chaque ajout tombe dessus. */
+export function PizzaVue(props: Props) {
+  const entiere = !props.anime && ENTIERES[reconnaitre(props.recette)?.photo ?? '']
+  return entiere
+    ? <img src={entiere} alt="" width={640} height={640} loading="lazy" decoding="async" draggable={false} className={`aspect-square w-full ${props.className ?? ''}`} />
+    : <PizzaComposee {...props} />
+}
+
+function PizzaComposee({ recette, anime = false, className = '' }: Props) {
   const toile = useRef<HTMLCanvasElement>(null)
   const arrivees = useRef<Partial<Record<Garniture, number>> | null>(null)
 

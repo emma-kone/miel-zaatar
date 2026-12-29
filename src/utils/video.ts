@@ -1,7 +1,7 @@
 /** Lit une vidéo « couleurs en haut, transparence en bas » (rendu-3d/video.sh) et la recompose sur un canvas transparent. La puce vidéo décode, la carte graphique assemble : rien à faire image par image pour le processeur, même sur téléphone. */
 const COTE = 720
 /** À augmenter quand une vidéo est réencodée : les navigateurs gardent l'ancienne 7 jours. */
-const VERSION = 2
+const VERSION = 3
 /** Part du défilement où le film est fini : la suite laisse voir le résultat. */
 const FIN = 0.92
 /** Temps (s) que met le film à rattraper le doigt : il glisse au lieu de sauter. */

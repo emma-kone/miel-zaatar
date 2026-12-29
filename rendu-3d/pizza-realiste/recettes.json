@@ -1,0 +1,129 @@
+{
+ "pizza-margherita": {
+  "sauce": "tomate",
+  "garnitures": [],
+  "zaatar": false
+ },
+ "pizza-vegetarienne": {
+  "sauce": "tomate",
+  "garnitures": [
+   "mais",
+   "champignon",
+   "poivre",
+   "oignon",
+   "olive"
+  ],
+  "zaatar": false
+ },
+ "pizza-royale": {
+  "sauce": "tomate",
+  "garnitures": [
+   "olive",
+   "poivron",
+   "champignon",
+   "jambon"
+  ],
+  "zaatar": false
+ },
+ "pizza-mexicaine-au-poulet": {
+  "sauce": "tomate",
+  "garnitures": [
+   "poulet",
+   "champignon",
+   "poivron",
+   "olive"
+  ],
+  "zaatar": false
+ },
+ "pizza-au-thon": {
+  "sauce": "tomate",
+  "garnitures": [
+   "thon",
+   "champignon"
+  ],
+  "zaatar": false
+ },
+ "pizza-crevette": {
+  "sauce": "tomate",
+  "garnitures": [
+   "olive",
+   "champignon",
+   "crevette"
+  ],
+  "zaatar": false
+ },
+ "pizza-saumon": {
+  "sauce": "tomate",
+  "garnitures": [
+   "olive",
+   "saumon"
+  ],
+  "zaatar": false
+ },
+ "pizza-bolognaise": {
+  "sauce": "bolognaise",
+  "garnitures": [
+   "champignon"
+  ],
+  "zaatar": false
+ },
+ "pizza-viande": {
+  "sauce": "tomate",
+  "garnitures": [
+   "viande",
+   "poivron",
+   "champignon"
+  ],
+  "zaatar": false
+ },
+ "pizza-reine": {
+  "sauce": "tomate",
+  "garnitures": [
+   "olive",
+   "champignon"
+  ],
+  "zaatar": false
+ },
+ "pizza-fruits-de-mer": {
+  "sauce": "tomate",
+  "garnitures": [
+   "thon",
+   "crevette"
+  ],
+  "zaatar": false
+ },
+ "pizza-4-saisons": {
+  "sauce": "tomate",
+  "garnitures": [
+   "poulet",
+   "viande",
+   "jambon"
+  ],
+  "zaatar": false
+ },
+ "pizza-merguez": {
+  "sauce": "tomate",
+  "garnitures": [
+   "merguez",
+   "champignon",
+   "olive"
+  ],
+  "zaatar": false
+ },
+ "pizza-special-miel-zaatar": {
+  "sauce": "tomate",
+  "garnitures": [
+   "champignon",
+   "olive"
+  ],
+  "zaatar": true
+ },
+ "pizza-cremiere": {
+  "sauce": "creme",
+  "garnitures": [
+   "champignon",
+   "olive"
+  ],
+  "zaatar": false
+ }
+}

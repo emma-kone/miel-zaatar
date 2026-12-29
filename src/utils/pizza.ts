@@ -3,6 +3,8 @@ import { FROMAGES, GARNITURES, PIZZAS, SAUCES, type Garniture, type Pizza, type 
 const adresses = (fichiers: Record<string, unknown>) => Object.fromEntries(Object.entries(fichiers).map(([chemin, url]) => [chemin.split('/').pop()!.replace('.webp', ''), url as string]))
 const BASES = adresses(import.meta.glob('@/assets/pizza/bases/*.webp', { eager: true, query: '?url', import: 'default' }))
 const MORCEAUX = adresses(import.meta.glob('@/assets/pizza/morceaux/*.webp', { eager: true, query: '?url', import: 'default' }))
+/** Les pizzas de la carte, calculées entières : le nom du fichier est le champ `photo` du plat. */
+export const ENTIERES = adresses(import.meta.glob('@/assets/pizza/entieres/*.webp', { eager: true, query: '?url', import: 'default' }))
 export const PORTIONS = adresses(import.meta.glob('@/assets/pizza/portions/*.webp', { eager: true, query: '?url', import: 'default' }))
 
 /* ---------- Prix ---------- */
@@ -44,7 +46,7 @@ const nomBase = ({ sauce, fromage }: Recette) => (sauce ? `base-${sauce}${fromag
 export const images = (recette: Recette) => Promise.all([BASES[nomBase(recette)], ...recette.garnitures.map(g => MORCEAUX[g])].map(charger))
 
 const ANGLE_OR = Math.PI * (3 - Math.sqrt(5))
-const RAYON = 0.335, TAILLE_MORCEAU = 0.205, DUREE = 420, CADENCE = 34
+const RAYON = 0.3, TAILLE_MORCEAU = 0.205, DUREE = 420, CADENCE = 34
 export const DUREE_CHUTE = DUREE + 17 * CADENCE
 
 /** Dessine la pizza vue de dessus. `chute` donne l'âge (ms) des garnitures qui viennent d'être ajoutées. */
