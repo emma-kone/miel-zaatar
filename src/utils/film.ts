@@ -1,38 +1,29 @@
 /** Nombre d'intervalles du film ordinateur ; le mobile n'en charge qu'une image sur deux. */
 export const IMAGES = 192
-/** Images gardées décodées autour de la position, en plus de quelques repères sur tout le film pour les défilements rapides. */
-const AVANCE = 14
+/** Images gardées décodées devant et derrière la position, en plus de quelques repères sur tout le film. */
+const AVANCE = 16
+const RETRAIT = 4
+const TELECHARGEMENTS = 10
 const GROSSIER = 8
 
 export const adresse = (film: string, image: number, mobile: boolean) => `${import.meta.env.BASE_URL}film/${film}${mobile ? '-m' : ''}/${String(image).padStart(3, '0')}.webp`
 
-/** Un halo de vapeur dessiné une fois, puis réutilisé. */
-function creerHalo() {
-  const toile = document.createElement('canvas'), ctx = toile.getContext('2d')!
-  toile.width = toile.height = 128
-  const halo = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
-  halo.addColorStop(0, 'rgb(255 250 244)')
-  halo.addColorStop(1, 'rgb(255 250 244 / 0)')
-  ctx.fillStyle = halo
-  ctx.fillRect(0, 0, 128, 128)
-  return toile
-}
-
 /** Charge un film pré-rendu et fond ses images entre elles selon un avancement de 0 à 1. `pas` : une image calculée sur `pas` (le double sur mobile) ; `derniere` : dernière image du film. */
 export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: boolean, surImage: () => void, pas = 1, derniere = IMAGES) {
   const finesse = mobile ? 2 * pas : pas
-  const ctx = toile.getContext('2d')!, halo = creerHalo()
+  const ctx = toile.getContext('2d')!
   const fichiers = new Map<number, Blob>(), decodees = new Map<number, ImageBitmap>(), enCours = new Set<number>()
   const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   const demandees = new Set<number>(), file: number[] = []
-  let arrete = false, amorce = false, fin = !!economie, position = 0, actives = 0
+  let arrete = false, fin = !!economie, position = 0, actives = 0
 
   /** Ajoute une image sur k : du plus grossier au plus fin, le film est jouable très tôt. */
   const demander = (k: number) => { for (let i = 0; i <= derniere; i += k) if (!demandees.has(i)) { demandees.add(i); file.push(i) } }
 
   const proches = () => {
-    const rayon = AVANCE * (fin && !economie ? finesse : GROSSIER)
-    return [...fichiers.keys()].filter(i => i % (2 * GROSSIER) === 0 || Math.abs(i - position) <= Math.max(rayon, 2 * GROSSIER))
+    const pas = fin && !economie ? finesse : GROSSIER
+    return [...fichiers.keys()].filter(i => i % (2 * GROSSIER) === 0 || (i >= position - Math.max(RETRAIT * pas, GROSSIER) && i <= position + Math.max(AVANCE * pas, 2 * GROSSIER)))
+      .sort((a, b) => Math.abs(a - position) - Math.abs(b - position))
   }
   const decoder = () => {
     const utiles = new Set(proches())
@@ -59,7 +50,7 @@ export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: bool
     }
     actives--
   }
-  const lancer = () => { while (actives < 4 && file.length) void telecharger() }
+  const lancer = () => { while (actives < TELECHARGEMENTS && file.length) void telecharger() }
   demander(GROSSIER)
   lancer()
 
@@ -72,19 +63,9 @@ export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: bool
     }
     return [avant, apres === Infinity ? avant : apres]
   }
-  const vapeur = (force: number, p: number) => {
-    const c = toile.width
-    for (let k = 0; k < 7; k++) {
-      const t = (p * 9 + k / 7) % 1
-      const x = c * (0.5 + 0.17 * Math.sin(k * 2.4) + 0.04 * Math.sin(t * 5 + k)), y = c * (0.56 - 0.5 * t), r = c * 0.16 * (0.5 + t)
-      ctx.globalAlpha = 0.2 * force * Math.sin(Math.PI * t)
-      ctx.drawImage(halo, x - r, y - r, 2 * r, 2 * r)
-    }
-  }
-
   return {
     /** Renvoie false tant qu'aucune image n'est prête à cette position. */
-    dessiner(p: number, brume: number) {
+    dessiner(p: number) {
       position = p * IMAGES
       decoder()
       const [a, b] = encadrer()
@@ -102,15 +83,9 @@ export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: bool
         ctx.drawImage(apres, 0, 0, cote, cote)
       }
       ctx.globalCompositeOperation = 'source-over'
-      if (brume > 0) vapeur(brume, p)
-      else if (!amorce) {
-        // Un point de vapeur invisible dans un coin : la carte graphique prépare l'effet avant qu'on en ait besoin.
-        amorce = true
-        vapeur(0.03, p)
-      }
       return true
     },
-    /** Charge toutes les images, une fois que le visiteur a commencé à défiler. */
+    /** Charge toutes les images, sauf en mode économie de données. */
     affiner() {
       if (fin) return
       fin = true

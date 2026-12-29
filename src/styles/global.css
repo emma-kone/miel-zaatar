@@ -53,8 +53,6 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-@keyframes etape { from { opacity: 0; transform: translateY(.8rem); } }
-
 @keyframes prix-change { from { transform: translateY(.25em) scale(1.12); } }
 .prix-change { animation: prix-change .35s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .prix-change { animation: none; } }

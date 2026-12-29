@@ -12,7 +12,7 @@ En ligne : https://miel-zaatar.vercel.app (mis à jour à chaque push sur `feat/
 
 ## Ouverture, carnet et atelier pizza
 
-- L'ouverture joue deux films (et la réservation deux autres : `table`, qui se dresse au défilement, et `capacite`, qui s'agrandit de 1 à 12 personnes) calculés dans Blender (`public/film/`, versions `-m` pour téléphone). Étapes et légendes : `src/constants/preparation.ts`. Scènes à modifier ou recalculer : `rendu-3d/` (mode d'emploi en tête de `rendu.sh`).
+- L'ouverture joue deux films, lancés par le premier défilement et joués en 4 secondes environ (`src/hooks/useLecture.ts`) (et la réservation deux autres : `table`, qui se dresse, et `capacite`, qui s'agrandit de 1 à 12 personnes) calculés dans Blender (`public/film/`). L'ouverture et `table` sont des vidéos H.264 avec transparence, assemblées par `rendu-3d/video.sh` et lues par `src/utils/video.ts` ; `capacite` reste une suite d'images, pour s'arrêter à n'importe quelle taille. Passage au four : `src/constants/preparation.ts`. Scènes à modifier ou recalculer : `rendu-3d/` (mode d'emploi en tête de `rendu.sh`).
 - Le carnet à feuilleter (`src/components/carnet/`) se met en page tout seul à partir de `carte.json`.
 - L'atelier pizza (`src/components/pizza/`) lit les recettes dans le détail des pizzas de `carte.json`. Un nouvel ingrédient se déclare dans `src/constants/pizzas.ts`, avec ses deux images dans `src/assets/pizza/`.
 - Aucun prix par ingrédient n'existe sur la carte : une composition libre part du prix de la pizza la plus proche et indique « suppléments à confirmer ».
