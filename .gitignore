@@ -28,3 +28,4 @@ rendu-3d/d
 rendu-3d/__pycache__
 
 .vercel
+.env*
