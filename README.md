@@ -2,6 +2,8 @@
 
 Site de démonstration d'un restaurant fictif, libanais et pâtissier, à Yamoussoukro. React, TypeScript, Vite, Tailwind. Films 3D calculés dans Blender.
 
+En ligne : https://miel-zaatar.vercel.app (mis à jour à chaque push sur `feat/site-miel-zaatar`).
+
 - `npm install`, puis `npm run dev` pour travailler, `npm run build` pour publier `dist/`.
 - Plats et prix : `src/constants/carte.json`. Chaque rubrique a sa page, `/carte/<id>` ; sa couleur et sa photo sont dans `src/constants/apparences.ts` (à compléter pour toute nouvelle rubrique). Nom, numéro WhatsApp (vide en démonstration), quartiers et tarifs de livraison : `src/constants/infos.ts`.
 - L'hébergeur doit renvoyer `index.html` pour toutes les adresses (`/carte`, `/carte/pizzas`…) : c'est le rôle de `vercel.json`.
