@@ -1,6 +1,11 @@
 /** Lit une vidéo « couleurs en haut, transparence en bas » (rendu-3d/video.sh) et la recompose sur un canvas transparent. La puce vidéo décode, la carte graphique assemble : rien à faire image par image pour le processeur, même sur téléphone. */
 const COTE = 720
-const VITESSE_MAX = 1.8
+/** Part du défilement où le film est fini : la suite laisse voir le résultat. */
+const FIN = 0.92
+/** Temps (s) que met le film à rattraper le doigt : il glisse au lieu de sauter. */
+const RETARD = 0.2
+/** Écart (s) sous lequel le film a rejoint le défilement. */
+const TOLERANCE = 0.03
 
 const SOMMET = `attribute vec2 a; varying vec2 v; void main() { v = vec2(a.x, 1. - a.y) * .5 + vec2(.5, 0.); gl_Position = vec4(a, 0., 1.); }`
 /** La vapeur (sept bouffées qui montent) est dessinée par-dessus, avec la force `brume`. */
@@ -51,7 +56,7 @@ function preparer(toile: HTMLCanvasElement) {
 
 export type Video = ReturnType<typeof chargerVideo>
 
-/** `surImage` reçoit l'avancement (0 à 1) à chaque image et renvoie la force de la vapeur. `surEchec` : lecture refusée (économie d'énergie d'un iPhone) ou impossible. */
+/** `surImage` reçoit l'avancement (0 à 1) à chaque image et renvoie la force de la vapeur. `surEchec` : vidéo illisible. */
 export function chargerVideo(film: string, toile: HTMLCanvasElement, surImage: (p: number) => number, surEchec: () => void) {
   const video = document.createElement('video')
   Object.assign(video, { muted: true, playsInline: true, preload: 'auto', src: `${import.meta.env.BASE_URL}film/${film}.mp4` })
@@ -59,8 +64,9 @@ export function chargerVideo(film: string, toile: HTMLCanvasElement, surImage: (
   video.setAttribute('aria-hidden', 'true')
   toile.after(video)
 
-  let peindre = preparer(toile), arrete = false, connue = false
-  const avancement = () => (video.duration ? Math.min(1, video.currentTime / (video.duration - 0.03)) : 0)
+  let peindre = preparer(toile), arrete = false, connue = false, bloquee = false, recule = false, cible = 0, boucle = 0
+  const duree = () => (video.duration || 0) - 0.03
+  const avancement = () => (video.duration ? Math.min(1, video.currentTime / duree()) : 0)
   const suivante = (f: () => void) => { if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(f); else requestAnimationFrame(f) }
   const image = () => {
     if (arrete) return
@@ -73,23 +79,38 @@ export function chargerVideo(film: string, toile: HTMLCanvasElement, surImage: (
   toile.addEventListener('webglcontextrestored', () => { peindre = preparer(toile); if (video.paused) video.currentTime += 0.001 })
   if (!peindre) surEchec()
 
+  /** Rejoint la position du doigt. En avant, la vidéo est lue plus ou moins vite, ce que tout téléphone fait sans effort ; en arrière, ou si la lecture est refusée (économie d'énergie d'un iPhone), elle est déplacée. */
+  const rejoindre = () => {
+    boucle = 0
+    const ecart = cible * duree() - video.currentTime
+    if (arrete || !video.duration || Math.abs(ecart) < TOLERANCE || (ecart < 0 && !recule)) return video.pause()
+    if (ecart > 0 && !bloquee) {
+      const vitesse = Math.min(2.5, Math.max(0.25, ecart / RETARD))
+      if (Math.abs(vitesse / video.playbackRate - 1) > 0.15) video.playbackRate = vitesse
+      if (video.paused) video.play().catch((e: DOMException) => { bloquee ||= e.name === 'NotAllowedError' })
+    } else {
+      video.pause()
+      if (!video.seeking) video.currentTime += Math.abs(ecart) < 0.1 ? ecart : ecart * 0.4
+    }
+    boucle = requestAnimationFrame(rejoindre)
+  }
+  video.addEventListener('loadedmetadata', () => { boucle ||= requestAnimationFrame(rejoindre) })
+
   return {
-    /** Le premier défilement (`s`, 0 à 1 dans la section) lance le film. Défiler plus vite l'accélère, revenir en haut le remet au début. */
+    /** Le film suit le défilement (`s`, 0 à 1 dans la section) : il avance, s'arrête et recule avec lui. */
     suivre(s: number, visible: boolean) {
-      if (!visible) return video.pause()
-      const premiere = !connue
+      const voulue = Math.min(1, s / FIN)
+      // Un film un peu en avance attend le doigt : il ne revient en arrière que si l'on remonte.
+      if (voulue !== cible) recule = voulue < cible
+      cible = voulue
+      if (!visible) { cancelAnimationFrame(boucle); boucle = 0; return video.pause() }
+      if (!connue && s > 0.5) video.currentTime = cible * duree()
       connue = true
-      if (s <= 0.005) {
-        video.pause()
-        if (video.currentTime) video.currentTime = 0
-      } else if (premiere && s > 0.5) video.currentTime = 1e3
-      else if (!video.ended) {
-        video.playbackRate = Math.min(VITESSE_MAX, 1 + 1.5 * Math.max(0, s - avancement() - 0.3))
-        if (video.paused) video.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') surEchec() })
-      }
+      boucle ||= requestAnimationFrame(rejoindre)
     },
     arreter() {
       arrete = true
+      cancelAnimationFrame(boucle)
       video.pause()
       video.removeAttribute('src')
       video.load()

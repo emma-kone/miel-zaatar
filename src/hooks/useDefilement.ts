@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, type RefObject } from 'react'
 
-/** Signale où en est le défilement (0 à 1) dans une section épinglée, et si elle est à l'écran. Aucun calcul par image : le film avance seul. */
-export function useLecture(ref: RefObject<HTMLElement | null>, surDefilement: (s: number, visible: boolean) => void) {
+/** Signale où en est le défilement (0 à 1) dans une section épinglée, et si elle est à l'écran. */
+export function useDefilement(ref: RefObject<HTMLElement | null>, surDefilement: (s: number, visible: boolean) => void) {
   const signaler = useEffectEvent(surDefilement)
   useEffect(() => {
     const section = ref.current

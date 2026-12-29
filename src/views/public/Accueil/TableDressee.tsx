@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Compteur } from '@/components/common/Compteur'
 import { COUVERTS_MAX } from '@/constants/infos'
-import { useLecture } from '@/hooks/useLecture'
+import { useDefilement } from '@/hooks/useDefilement'
 import { adresse, chargerFilm, IMAGES } from '@/utils/film'
 import { chargerVideo, type Video } from '@/utils/video'
 
@@ -11,7 +11,7 @@ const MOUVEMENT_REDUIT = '(prefers-reduced-motion: reduce)'
 const PLACES = 12
 const imageDe = (couverts: number) => (Math.min(PLACES, couverts) - 1) * 16
 
-/** Une vidéo dresse la table ; changer le nombre de personnes l'allonge et approche les chaises. */
+/** Défiler dresse la table ; changer le nombre de personnes l'allonge et approche les chaises. */
 export function TableDressee({ couverts, onCouverts }: { couverts: number; onCouverts: (couverts: number) => void }) {
   const scene = useRef<HTMLDivElement>(null)
   const toileTable = useRef<HTMLCanvasElement>(null)
@@ -26,7 +26,7 @@ export function TableDressee({ couverts, onCouverts }: { couverts: number; onCou
 
   const dessiner = () => { if (modifiee.current && films.current?.capacite.dessiner(image.current / IMAGES)) setAgrandie(true) }
 
-  useLecture(scene, (s, visible) => films.current?.table.suivre(s, visible && !modifiee.current))
+  useDefilement(scene, (s, visible) => films.current?.table.suivre(s, visible && !modifiee.current))
 
   useEffect(() => {
     if (matchMedia(MOUVEMENT_REDUIT).matches) return
@@ -63,7 +63,7 @@ export function TableDressee({ couverts, onCouverts }: { couverts: number; onCou
   }, [couverts])
 
   return (
-    <div ref={scene} className="h-[150svh] motion-reduce:h-auto md:h-[170svh]">
+    <div ref={scene} className="h-[170svh] motion-reduce:h-auto md:h-[190svh]">
       <div className="sticky top-0 flex h-svh min-h-[34rem] flex-col pb-20 pt-24 motion-reduce:static md:pb-6 md:pt-28">
         <h2 className="text-5xl leading-none text-cerise lg:[@media(min-height:50rem)]:text-7xl">Réservez votre table</h2>
         <p className="mt-4 max-w-md md:text-lg">Votre demande s'ouvre dans WhatsApp, prête à envoyer.</p>

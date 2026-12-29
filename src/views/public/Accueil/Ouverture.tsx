@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { NOM } from '@/constants/infos'
 import { FOUR } from '@/constants/preparation'
-import { useLecture } from '@/hooks/useLecture'
+import { useDefilement } from '@/hooks/useDefilement'
 import { adresse, IMAGES } from '@/utils/film'
 import { chargerVideo, type Video } from '@/utils/video'
 
@@ -28,7 +28,7 @@ export function Ouverture() {
   /* Vidéo refusée par l'appareil : la photo du résultat la remplace. */
   const [fige, setFige] = useState(false)
 
-  useLecture(section, (s, visible) => RECETTES.forEach(r => films.current[r]?.suivre(s, visible)))
+  useDefilement(section, (s, visible) => RECETTES.forEach(r => films.current[r]?.suivre(s, visible)))
 
   useEffect(() => {
     if (matchMedia(MOUVEMENT_REDUIT).matches) return
@@ -69,7 +69,7 @@ export function Ouverture() {
   }
 
   return (
-    <section ref={section} aria-label="Bienvenue" className="relative h-[220svh] motion-reduce:h-svh">
+    <section ref={section} aria-label="Bienvenue" className="relative h-[280svh] motion-reduce:h-svh">
       <div className="sticky top-0 h-svh min-h-[34rem] overflow-hidden">
         <h1 className="sr-only">{NOM}</h1>
         <div className="grid h-full grid-rows-[1fr_1.12fr] md:grid-cols-2 md:grid-rows-1">
