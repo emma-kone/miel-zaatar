@@ -75,10 +75,10 @@ export function Ouverture() {
           </picture>
           <canvas ref={e => { toiles.current[recette] = e }} aria-hidden className="absolute size-full" />
         </div>
-        <div className={`absolute inset-x-0 top-20 px-5 md:top-auto md:bottom-8 md:flex md:items-end md:justify-between md:gap-6 md:px-8 ${sucre ? 'max-md:bottom-3 max-md:top-auto' : 'max-md:top-5 md:flex-row-reverse'}`}>
+        <div className={`absolute inset-x-0 top-20 px-5 md:top-auto md:bottom-8 md:flex md:items-end md:justify-between md:gap-6 md:px-8 md:max-lg:flex-col md:max-lg:gap-4 ${sucre ? 'max-md:bottom-3 max-md:top-auto md:max-lg:items-start' : 'max-md:top-5 lg:flex-row-reverse'}`}>
           <p>
             {etape < 0
-              ? <span className={`hidden w-60 text-lg font-medium leading-snug md:block ${sucre ? 'text-encre' : 'text-right text-creme'}`}>{texte}</span>
+              ? <span className={`hidden w-60 text-lg font-medium leading-snug xl:block ${sucre ? 'text-encre' : 'text-right text-creme'}`}>{texte}</span>
               : <span key={etape} className="inline-block animate-[etape_.45s_ease-out] rounded-full bg-creme px-5 py-2.5 font-titre text-xl leading-tight text-encre md:text-2xl">{ETAPES[recette][etape][1]}</span>}
           </p>
           <Link to={vers} className={`${sucre ? 'bouton-plein' : 'bouton-clair'} shrink-0 whitespace-nowrap max-md:hidden`}>{lien} <ArrowRight aria-hidden className="size-5" /></Link>
