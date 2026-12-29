@@ -63,14 +63,14 @@ export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: bool
   demander(GROSSIER)
   lancer()
 
-  /** Les deux images prêtes qui encadrent la position. */
+  /** Les deux images prêtes qui encadrent la position. Sans image avant elle, rien : le film ne doit jamais montrer la suite en avance. */
   const encadrer = () => {
     let avant = -1, apres = Infinity
     for (const i of decodees.keys()) {
       if (i <= position) avant = Math.max(avant, i)
       if (i >= position) apres = Math.min(apres, i)
     }
-    return avant < 0 ? [apres, apres] : apres === Infinity ? [avant, avant] : [avant, apres]
+    return [avant, apres === Infinity ? avant : apres]
   }
   const vapeur = (force: number, p: number) => {
     const c = toile.width
@@ -83,7 +83,7 @@ export function chargerFilm(film: string, toile: HTMLCanvasElement, mobile: bool
   }
 
   return {
-    /** Renvoie false tant qu'aucune image n'est prête. */
+    /** Renvoie false tant qu'aucune image n'est prête à cette position. */
     dessiner(p: number, brume: number) {
       position = p * IMAGES
       decoder()
