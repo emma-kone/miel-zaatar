@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-titre: 'Caprasimo', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-dragee: #f6b9c3;
+  --color-dragee-clair: #fbdde0;
+  --color-persil: #123a2b;
+  --color-persil-vif: #1d5a42;
+  --color-cerise: #8c1429;
+  --color-tomate: #c93d1c;
+  --color-creme: #fff6ea;
+  --color-encre: #35121a;
+
+  /* Jetons shadcn, lus par les composants copiés depuis 21st.dev */
+  --color-background: var(--color-creme);
+  --color-foreground: var(--color-encre);
+  --color-card: #fffdf9;
+  --color-card-foreground: var(--color-encre);
+  --color-muted: #f3e3d6;
+  --color-muted-foreground: #704b4e;
+  --color-border: #dcbfb5;
+  --color-ring: var(--color-cerise);
+  --color-chart-1: #e9a13b;
+  --color-chart-2: #ef8fa0;
+  --color-chart-3: #7fb069;
+  --color-chart-4: #e2542f;
+  --color-chart-5: #b3a1e0;
+}
+
+/* Le côté salé : mêmes jetons, sur fond persil */
+.cote-sale {
+  --color-background: var(--color-persil);
+  --color-foreground: var(--color-creme);
+  --color-card: #1a4a38;
+  --color-card-foreground: var(--color-creme);
+  --color-muted: #1a4a38;
+  --color-muted-foreground: #c5d6c8;
+  --color-border: #3b6a55;
+  --color-ring: var(--color-dragee);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { background: var(--color-creme); color: var(--color-encre); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-titre); font-weight: 400; text-wrap: balance; }
+  @media print { html { font-size: 9.5px; } @page { margin: 12mm; } }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@keyframes etape { from { opacity: 0; transform: translateY(.8rem); } }
+
+@keyframes prix-change { from { transform: translateY(.25em) scale(1.12); } }
+.prix-change { animation: prix-change .35s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .prix-change { animation: none; } }
+@keyframes derive { from { object-position: 50% 30%; } to { object-position: 50% 70%; } }
+
+/* Le bord festonné d'un napperon : la section du dessus (couleur --bord) déborde en arrondis sur celle-ci. */
+@utility feston {
+  position: relative;
+  &::before {
+    --r: 1.25rem;
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--r);
+    background: radial-gradient(circle var(--r) at 50% 0, var(--bord) 96%, transparent) 50% 0 / calc(2 * var(--r)) var(--r) repeat-x;
+    pointer-events: none;
+  }
+}
+/* La photo glisse lentement dans son cadre pendant le défilement, là où le navigateur sait le faire sans script. */
+@utility derive {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) { animation: derive linear both; animation-timeline: view(); }
+  }
+}
+@utility bouton {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none;
+}
+@utility bouton-plein {
+  @apply bouton bg-cerise text-creme hover:bg-[#741021];
+}
+@utility bouton-clair {
+  @apply bouton bg-creme text-encre hover:bg-white;
+}
+@utility champ {
+  @apply min-h-12 w-full rounded-xl border border-border bg-card px-4 py-2.5 text-base text-card-foreground;
+}

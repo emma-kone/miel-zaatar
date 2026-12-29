@@ -1,0 +1,98 @@
+import { useEffect, useRef, useState } from 'react'
+import { Compteur } from '@/components/common/Compteur'
+import { COUVERTS_MAX } from '@/constants/infos'
+import { useProgression } from '@/hooks/useProgression'
+import { adresse, chargerFilm, IMAGES } from '@/utils/film'
+
+const MOBILE = '(max-width: 767px)'
+const MOUVEMENT_REDUIT = '(prefers-reduced-motion: reduce)'
+/** Part du défilement où la table finit de se dresser : elle reste ensuite immobile, prête. */
+const FIN = 0.9
+/** Le film « capacite » agrandit la table d'une place toutes les 16 images, de 1 à 12 personnes. */
+const PLACES = 12
+const imageDe = (couverts: number) => (Math.min(PLACES, couverts) - 1) * 16
+
+type Film = ReturnType<typeof chargerFilm>
+
+/** Défiler dresse la table ; changer le nombre de personnes l'allonge et approche les chaises. */
+export function TableDressee({ couverts, onCouverts }: { couverts: number; onCouverts: (couverts: number) => void }) {
+  const scene = useRef<HTMLDivElement>(null)
+  const toile = useRef<HTMLCanvasElement>(null)
+  const films = useRef<{ table: Film; capacite: Film }>(undefined)
+  const avancement = useRef(0)
+  const image = useRef(imageDe(couverts))
+  /* Passe à vrai au premier changement : la table reste alors dressée, à la bonne taille. */
+  const modifiee = useRef(false)
+  const [pret, setPret] = useState(false)
+
+  const dessiner = () => {
+    const f = films.current
+    if (modifiee.current ? f?.capacite.dessiner(image.current / IMAGES, 0) : f?.table.dessiner(Math.min(1, avancement.current / FIN), 0)) setPret(true)
+  }
+
+  useProgression(scene, p => { avancement.current = p; dessiner() })
+
+  useEffect(() => {
+    if (matchMedia(MOUVEMENT_REDUIT).matches) return
+    let attente = 0
+    const mobile = matchMedia(MOBILE).matches
+    const redessiner = () => { attente ||= requestAnimationFrame(() => { attente = 0; dessiner() }) }
+    // Les films ne sont chargés qu'à l'approche de la section.
+    const approche = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      approche.disconnect()
+      films.current = {
+        table: chargerFilm('table', toile.current!, mobile, redessiner, 2),
+        capacite: chargerFilm('capacite', toile.current!, mobile, redessiner, 2, imageDe(PLACES)),
+      }
+      films.current.table.affiner()
+      if (modifiee.current) films.current.capacite.affiner()
+    }, { rootMargin: '150% 0px' })
+    approche.observe(scene.current!)
+    return () => { approche.disconnect(); cancelAnimationFrame(attente); films.current?.table.arreter(); films.current?.capacite.arreter() }
+  }, [])
+
+  useEffect(() => {
+    const depart = image.current, ecart = imageDe(couverts) - depart
+    if (!ecart) return
+    modifiee.current = true
+    films.current?.capacite.affiner()
+    const duree = Math.min(1100, 450 + Math.abs(ecart) * 8), debut = performance.now()
+    let boucle = requestAnimationFrame(function avancer(t) {
+      const x = Math.min(1, Math.max(0, (t - debut) / duree))
+      image.current = depart + ecart * (1 - (1 - x) ** 3)
+      dessiner()
+      if (x < 1) boucle = requestAnimationFrame(avancer)
+    })
+    return () => cancelAnimationFrame(boucle)
+  }, [couverts])
+
+  return (
+    <div ref={scene} className="h-[190svh] motion-reduce:h-auto md:h-[250svh]">
+      <div className="sticky top-0 flex h-svh min-h-[34rem] flex-col pb-20 pt-24 motion-reduce:static md:pb-6 md:pt-28">
+        <h2 className="text-5xl leading-none text-cerise lg:[@media(min-height:50rem)]:text-7xl">Réservez votre table</h2>
+        <p className="mt-4 max-w-md md:text-lg">Votre demande s'ouvre dans WhatsApp, prête à envoyer.</p>
+        <div className="relative min-h-0 flex-1 max-md:-mx-5">
+          <div className="absolute inset-0 m-auto aspect-square max-h-full max-w-full [mask-composite:intersect] [mask-image:linear-gradient(transparent,#000_5%),linear-gradient(90deg,transparent,#000_2%_98%,transparent)]">
+            <picture className={pret ? 'invisible' : ''}>
+              <source media={`${MOBILE} and ${MOUVEMENT_REDUIT}`} srcSet={adresse('capacite', imageDe(couverts), true)} />
+              <source media={MOUVEMENT_REDUIT} srcSet={adresse('capacite', imageDe(couverts), false)} />
+              <source media={MOBILE} srcSet={adresse('table', 0, true)} />
+              <img src={adresse('table', 0, false)} alt={`Une table dressée pour ${Math.min(PLACES, couverts)}, avec nappe, fleurs, bougie allumée et un carton « Réservé »`} loading="lazy" className="absolute size-full" />
+            </picture>
+            <canvas ref={toile} aria-hidden className="absolute size-full" />
+          </div>
+        </div>
+        <p aria-live="polite" className="text-center font-semibold">
+          {couverts > PLACES
+            ? `Aperçu à ${PLACES} places. Pour ${couverts} personnes, le restaurant vous confirme l'installation.`
+            : `Votre table pour ${couverts} personne${couverts > 1 ? 's' : ''}`}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-3 md:hidden">
+          <Compteur valeur={couverts} libelle="personnes" min={1} max={COUVERTS_MAX} onChange={onCouverts} />
+          <a href="#demande" className="bouton-plein">Remplir ma demande</a>
+        </div>
+      </div>
+    </div>
+  )
+}

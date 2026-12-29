@@ -1,0 +1,1837 @@
+[
+ {
+  "id": "petit-dejeuner",
+  "univers": "sale",
+  "titre": "Petit-déjeuner",
+  "plats": [
+   {
+    "nom": "Omelette aux légumes",
+    "photo": "omelette-legumes",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Omelette au fromage",
+    "photo": "omelette-fromage",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Omelette viande hachée",
+    "photo": "omelette-viande",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Omelette viande hachée au fromage",
+    "photo": "omelette-viande",
+    "prix": [
+     {
+      "prix": 3500
+     }
+    ]
+   },
+   {
+    "nom": "Omelette jambon fromage",
+    "photo": "omelette-jambon",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "petit-dejeuner-libanais",
+  "univers": "sale",
+  "titre": "Petit-déjeuner libanais",
+  "plats": [
+   {
+    "nom": "Assiette de labné",
+    "photo": "labne",
+    "detail": "accompagnée de légumes et de pain",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Yaourt concombre",
+    "photo": "laban-concombre",
+    "detail": "laban et concombre",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Fatet laban",
+    "photo": "fatet-laban",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   },
+   {
+    "nom": "Hommos",
+    "photo": "hommos",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Foul",
+    "photo": "foul",
+    "detail": "accompagné de légumes et de pain",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Msabaha",
+    "photo": "hommos",
+    "detail": "accompagnée de légumes et de pain",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "entrees",
+  "univers": "sale",
+  "titre": "Entrées et salades",
+  "plats": [
+   {
+    "nom": "Salade mixte",
+    "photo": "salade-mixte",
+    "detail": "laitue, tomate, maïs, concombre, thon, œufs bouillis, avocat, carotte, oignon",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Salade fraîche",
+    "photo": "salade-fraiche",
+    "detail": "laitue, tomate, concombre, feuille de menthe",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Salade de choux",
+    "photo": "salade-choux",
+    "detail": "choux, carotte, maïs, mayonnaise",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Salade crevette",
+    "photo": "salade-crevette",
+    "detail": "laitue, crevette, maïs, tomate, vinaigrette",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   },
+   {
+    "nom": "Salade césar",
+    "photo": "salade-cesar",
+    "detail": "laitue, morceaux de poulet, parmesan, pain grillé",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   },
+   {
+    "nom": "Salade au thon",
+    "photo": "salade-thon",
+    "detail": "laitue, tomate, concombre, oignon, maïs, thon",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Avocat crevette",
+    "photo": "salade-crevette",
+    "detail": "avocat, crevette, sauce mayonnaise",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Salade avocat",
+    "photo": "salade-avocat",
+    "detail": "laitue, concombre, tomate, oignon, maïs, avocat",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Fatouche",
+    "photo": "fatouche",
+    "detail": "spécialité libanaise",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Taboulé",
+    "photo": "taboule",
+    "detail": "spécialité libanaise",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chawarmas",
+  "univers": "sale",
+  "titre": "Chawarmas",
+  "plats": [
+   {
+    "nom": "Chawarma poulet",
+    "photo": "chawarma",
+    "detail": "pâte à l'ail, tomate, salade, cornichon, oignon",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Chawarma viande",
+    "photo": "chawarma-viande",
+    "detail": "tarator, tomate, cornichon, persil, oignon, laitue",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Chawarma mixte",
+    "photo": "chawarma",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Chawarma turc",
+    "photo": "chawarma-turc",
+    "detail": "cornichon, pâte à l'ail, frites",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Chawarma tortilla",
+    "photo": "chawarma-tortilla",
+    "detail": "pain tortilla, laitue, tomate, cornichon, frites",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Plat de chawarma viande",
+    "photo": "plat-chawarma",
+    "detail": "chawarma viande, frites, légumes, sauce tarator",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de chawarma poulet",
+    "photo": "plat-chawarma-poulet",
+    "detail": "chawarma poulet, frites, pâte à l'ail",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de chawarma mixte",
+    "photo": "plat-chawarma",
+    "detail": "chawarma poulet, chawarma viande, légumes, frites",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Chawarma et plat de hommos",
+    "photo": "hommos",
+    "detail": "cornichon, tomate, pain",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "burgers",
+  "univers": "sale",
+  "titre": "Burgers",
+  "plats": [
+   {
+    "nom": "Hamburger simple",
+    "photo": "hamburger",
+    "detail": "tomate, salade, oignon, cornichon",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Hamburger et frites",
+    "photo": "hamburger-frites",
+    "detail": "tomate, salade, oignon, cornichon, frites",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Hamburger Miel & Zaatar",
+    "photo": "burger-epice",
+    "detail": "poulet, laitue, tomate, cornichon, maïs, sauce Miel & Zaatar",
+    "prix": [
+     {
+      "prix": 3500
+     }
+    ]
+   },
+   {
+    "nom": "Double burger fromage",
+    "photo": "double-burger",
+    "detail": "2 viandes, ketchup, mayonnaise, fromage, tomate, cornichon, oignon, salade, 2 fromages",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   },
+   {
+    "nom": "Hamburger fromage",
+    "photo": "hamburger",
+    "detail": "viande, fromage, laitue, tomate, cornichon, oignon",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Burger barbecue",
+    "photo": "burger-fromage",
+    "detail": "viande, laitue, tomate, sauce barbecue, mayonnaise, cornichon, oignon",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Fish burger",
+    "photo": "burger-pane",
+    "detail": "poisson, laitue, tomate, cornichon, ketchup, mayonnaise, frites",
+    "prix": [
+     {
+      "prix": 3500
+     }
+    ]
+   },
+   {
+    "nom": "Chicken burger",
+    "photo": "burger-poulet",
+    "detail": "poulet, laitue, tomate, cornichon, ketchup, mayonnaise",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Chicken zinger burger",
+    "photo": "burger-epice",
+    "detail": "poulet, zinger, laitue, tomate, cornichon, ketchup, mayonnaise, maïs",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Chicken zinger burger spécial",
+    "photo": "burger-epice",
+    "detail": "poulet, zinger, laitue, tomate, cornichon, ketchup, mayonnaise, frites, maïs, chips",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   },
+   {
+    "nom": "Chicken burger et frites",
+    "photo": "chicken-burger-frites",
+    "prix": [
+     {
+      "prix": 3500
+     }
+    ]
+   },
+   {
+    "nom": "Hamburger œuf fromage",
+    "photo": "hamburger",
+    "detail": "œuf, tomate, cornichon, salade, oignon, fromage",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poulets",
+  "univers": "sale",
+  "titre": "Poulets",
+  "plats": [
+   {
+    "nom": "Poulet braisé entier",
+    "photo": "poulet-entier",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Poulet grillé entier",
+    "photo": "poulet-entier",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   },
+   {
+    "nom": "Demi-poulet grillé",
+    "photo": "demi-poulet",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Poulet sauté entier et frites",
+    "photo": "poulet-saute",
+    "prix": [
+     {
+      "prix": 8000
+     }
+    ]
+   },
+   {
+    "nom": "Demi-poulet sauté",
+    "photo": "demi-poulet-saute",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   },
+   {
+    "nom": "Poulet pané entier",
+    "photo": "poulet-pane",
+    "detail": "frites, salade de choux au cornichon, pâte à l'ail",
+    "prix": [
+     {
+      "prix": 8000
+     }
+    ]
+   },
+   {
+    "nom": "Demi-poulet pané",
+    "photo": "poulet-pane",
+    "detail": "frites, salade de choux",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   },
+   {
+    "nom": "Plat d'escalope de poulet",
+    "photo": "escalope",
+    "detail": "escalope de poulet, salade de choux, frites, cornichon, pâte à l'ail",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de crispy",
+    "photo": "poulet-crispy",
+    "detail": "crispy de poulet, salade de choux, frites",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Blanc de poulet à la crème",
+    "photo": "poulet-creme",
+    "detail": "blanc de poulet, crème, frites",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Blanc de poulet et frites",
+    "photo": "blanc-poulet",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Cordon bleu et frites",
+    "photo": "cordon-bleu",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de zinger spécial",
+    "photo": "poulet-crispy",
+    "detail": "accompagné de frites et de salade de choux",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de frites",
+    "photo": "frites",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viandes",
+  "univers": "sale",
+  "titre": "Viandes et brochettes",
+  "plats": [
+   {
+    "nom": "Steak nature",
+    "photo": "steak",
+    "detail": "viande, frites",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Steak à la crème et champignon",
+    "photo": "steak-champignon",
+    "detail": "steak, champignon, crème, frites",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Brochette de taouk (poulet)",
+    "photo": "taouk",
+    "detail": "4 brochettes de poulet, frites, salade de choux, cornichon, pâte à l'ail",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Brochette de mouton",
+    "photo": "brochette-mouton",
+    "detail": "4 brochettes de mouton, frites, salade, persil",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Brochette de bœuf",
+    "photo": "brochette-boeuf",
+    "detail": "4 brochettes de bœuf, frites, petite salade",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Kafta braisé",
+    "photo": "kafta",
+    "detail": "8 morceaux de kafta, frites, hommos, cornichon",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Brochette mixte",
+    "photo": "brochette-mixte",
+    "detail": "1 taouk, 1 mouton, 1 filet, 2 kafta, frites, cornichon",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de burger fromage",
+    "photo": "burger-salade-choux",
+    "detail": "accompagné de salade de choux et de frites",
+    "prix": [
+     {
+      "prix": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poissons",
+  "univers": "sale",
+  "titre": "Poissons et crustacés",
+  "plats": [
+   {
+    "nom": "Filet de poisson pané",
+    "photo": "poisson-pane",
+    "detail": "filet de poisson, frites, salade de choux",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Brochette de mérou",
+    "photo": "brochette-merou",
+    "detail": "3 brochettes de mérou, frites, salade de choux",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Poisson grillé",
+    "photo": "poisson-grille",
+    "detail": "poisson grillé, sauce tomate, attiéké",
+    "prix": [
+     {
+      "prix": 3500
+     }
+    ]
+   },
+   {
+    "nom": "Crevettes sautées",
+    "photo": "crevettes",
+    "prix": [
+     {
+      "prix": 8000
+     }
+    ]
+   },
+   {
+    "nom": "Plat de fish burger",
+    "photo": "chicken-burger-frites",
+    "detail": "frites, salade de choux",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sandwichs",
+  "univers": "sale",
+  "titre": "Sandwichs",
+  "plats": [
+   {
+    "nom": "Sandwich frites",
+    "photo": "sandwich-frites",
+    "detail": "cornichon, salade de choux, pâte à l'ail, ketchup",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Escalope",
+    "photo": "sandwich-pain",
+    "detail": "escalope de poulet, salade de choux, frites, cornichon, pâte à l'ail, ketchup",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Crispy",
+    "photo": "sandwich-pain",
+    "detail": "crispy de poulet, salade de choux, frites, cornichon, pâte à l'ail, ketchup",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Fahita",
+    "photo": "wrap",
+    "detail": "poulet mariné, champignon, poivron, oignon, fromage, sauce mayonnaise",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Francisco",
+    "photo": "sandwich-pain",
+    "detail": "poulet, salade verte, maïs, fromage, cornichon, sauce mayonnaise",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Philadelphia",
+    "photo": "philadelphia",
+    "detail": "viande marinée, champignon, poivron, oignon, fromage, sauce mayonnaise",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Hot dog",
+    "photo": "hot-dog",
+    "detail": "hot dog, salade, tomate, cornichon, moutarde, mayonnaise, ketchup",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Taouk",
+    "photo": "chawarma",
+    "detail": "poulet mariné, cornichon, frites, pâte à l'ail, salade de choux",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Kafta",
+    "photo": "chawarma-viande",
+    "detail": "kafta, frites, tomate, cornichon, laitue, baguette, mayonnaise",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich brochette de mouton",
+    "photo": "chawarma",
+    "detail": "brochette de mouton, frites, persil, oignon, pain arabe, hommos",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich brochette de mérou",
+    "photo": "chawarma-tortilla",
+    "detail": "tomate, cornichon, salade, sauce tarator",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich spécial",
+    "photo": "chawarma-turc",
+    "detail": "poulet braisé, frites, cornichon, pâte à l'ail",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich steak",
+    "photo": "philadelphia",
+    "detail": "frites, salade, tomate, moutarde, sauce barbecue",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich falafel",
+    "photo": "falafel",
+    "detail": "salade, persil, tomate, cornichon, tarator",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich crevette",
+    "photo": "sandwich-pain",
+    "detail": "sauce cocktail, laitue",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich filet de poisson",
+    "photo": "chawarma-tortilla",
+    "detail": "escalope de poisson, tomate, laitue, sauce tarator ou sauce cocktail",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Sandwich de merguez",
+    "photo": "merguez",
+    "detail": "tomate, cornichon, salade, sauce mayonnaise, pain arabe",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Club jambon fromage",
+    "photo": "club-jambon",
+    "detail": "jambon de bœuf, salade, tomate, cornichon, fromage",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Club thon",
+    "photo": "club-thon",
+    "detail": "thon, salade, cornichon, mayonnaise",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Club poulet",
+    "photo": "club-poulet",
+    "detail": "poulet, salade, cornichon, mayonnaise",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Club 4 fromages",
+    "photo": "club-fromages",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pizzas",
+  "univers": "sale",
+  "titre": "Pizzas",
+  "plats": [
+   {
+    "nom": "Pizza margherita",
+    "photo": "pizza-margherita",
+    "detail": "fromage, sauce tomate",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 2500
+     },
+     {
+      "taille": "moyenne",
+      "prix": 3500
+     },
+     {
+      "taille": "grande",
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza végétarienne",
+    "photo": "pizza-vegetarienne",
+    "detail": "fromage, sauce tomate, maïs, champignon, poivre, oignon, olive",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 4000
+     },
+     {
+      "taille": "grande",
+      "prix": 6500
+     }
+    ]
+   },
+   {
+    "nom": "Pizza royale",
+    "photo": "pizza-royale",
+    "detail": "fromage, sauce tomate, olive, poivron, champignon, jambon de bœuf",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 4000
+     },
+     {
+      "taille": "grande",
+      "prix": 6500
+     }
+    ]
+   },
+   {
+    "nom": "Pizza mexicaine au poulet",
+    "photo": "pizza-mexicaine-au-poulet",
+    "detail": "fromage, sauce tomate, poulet, champignon, poivron, olive",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 4000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza au thon",
+    "photo": "pizza-au-thon",
+    "detail": "fromage, sauce tomate, thon, champignon",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3500
+     },
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza crevette",
+    "photo": "pizza-crevette",
+    "detail": "fromage, sauce tomate, olive, champignon, crevette",
+    "prix": [
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza saumon",
+    "photo": "pizza-saumon",
+    "detail": "fromage, sauce tomate, olive, saumon",
+    "prix": [
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza bolognaise",
+    "photo": "pizza-bolognaise",
+    "detail": "fromage, sauce bolognaise, champignon",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3500
+     },
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza viande",
+    "photo": "pizza-viande",
+    "detail": "fromage, sauce tomate, viande, poivron, champignon",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 4000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza reine",
+    "photo": "pizza-reine",
+    "detail": "fromage, sauce tomate, olive, champignon",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 4000
+     },
+     {
+      "taille": "grande",
+      "prix": 6500
+     }
+    ]
+   },
+   {
+    "nom": "Pizza fruits de mer",
+    "photo": "pizza-fruits-de-mer",
+    "detail": "fromage, sauce tomate, thon, crevette",
+    "prix": [
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 8000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza 4 saisons",
+    "photo": "pizza-4-saisons",
+    "detail": "poulet, viande, jambon de bœuf, fromage, sauce tomate",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 3500
+     },
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza merguez",
+    "photo": "pizza-merguez",
+    "detail": "merguez, sauce tomate, champignon, olive, fromage",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 4000
+     },
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza spécial Miel & Zaatar",
+    "photo": "pizza-special-miel-zaatar",
+    "detail": "sauce tomate, champignon, olive, fromage Miel & Zaatar",
+    "prix": [
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 8000
+     }
+    ]
+   },
+   {
+    "nom": "Pizza crémière",
+    "photo": "pizza-cremiere",
+    "detail": "champignon, olive, fromage, crème fraîche",
+    "prix": [
+     {
+      "taille": "moyenne",
+      "prix": 5000
+     },
+     {
+      "taille": "grande",
+      "prix": 8000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "manakishs",
+  "univers": "sale",
+  "titre": "Manakishs",
+  "plats": [
+   {
+    "nom": "Zaatar",
+    "photo": "zaatar",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Zaatar et légumes",
+    "photo": "zaatar-legumes",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Zaatar et fromage",
+    "photo": "zaatar-fromage",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Fromage",
+    "photo": "manakish-fromage",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Fromage et légumes",
+    "photo": "manakish-fromage-legumes",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Légumes",
+    "photo": "manakish-legumes",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Jambon et fromage",
+    "photo": "manakish-jambon",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Merguez et fromage",
+    "photo": "manakish-merguez",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Viande et fromage",
+    "photo": "manakish-viande",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Viande",
+    "photo": "manakish-viande",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pates",
+  "univers": "sale",
+  "titre": "Pâtes",
+  "plats": [
+   {
+    "nom": "Spaghetti bolognaise",
+    "photo": "bolognaise",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   },
+   {
+    "nom": "Fettuccini",
+    "photo": "fettuccini",
+    "detail": "pâtes, poulet, champignon, crème, maïs",
+    "prix": [
+     {
+      "prix": 6000
+     }
+    ]
+   },
+   {
+    "nom": "Spaghetti aux crevettes",
+    "photo": "pates-creme",
+    "detail": "crevettes, champignon, crème, maïs",
+    "prix": [
+     {
+      "prix": 7000
+     }
+    ]
+   },
+   {
+    "nom": "Spaghetti tomate",
+    "photo": "spaghetti-tomate",
+    "detail": "champignon, sauce tomate",
+    "prix": [
+     {
+      "prix": 4000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viennoiseries",
+  "univers": "sucre",
+  "titre": "Viennoiseries",
+  "plats": [
+   {
+    "nom": "Pain au lait",
+    "photo": "pain-lait",
+    "prix": [
+     {
+      "prix": 100
+     }
+    ]
+   },
+   {
+    "nom": "Pain aux raisins",
+    "photo": "pain-raisins",
+    "prix": [
+     {
+      "prix": 400
+     }
+    ]
+   },
+   {
+    "nom": "Pain au chocolat",
+    "photo": "pain-chocolat",
+    "prix": [
+     {
+      "prix": 400
+     }
+    ]
+   },
+   {
+    "nom": "Croissant",
+    "photo": "croissant",
+    "prix": [
+     {
+      "prix": 400
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crepes",
+  "univers": "sucre",
+  "titre": "Crêpes",
+  "plats": [
+   {
+    "nom": "Crêpe Nutella",
+    "photo": "crepe-nutella",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1000
+     },
+     {
+      "taille": "grande",
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe beurre sucre",
+    "photo": "crepe-sucre",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1000
+     },
+     {
+      "taille": "grande",
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe beurre confiture",
+    "photo": "crepe-fruits",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1000
+     },
+     {
+      "taille": "grande",
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe Lotus",
+    "photo": "crepe-lotus",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1500
+     },
+     {
+      "taille": "grande",
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe jambon fromage",
+    "photo": "crepe-jambon",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1500
+     },
+     {
+      "taille": "grande",
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe choco banane",
+    "photo": "crepe-banane",
+    "prix": [
+     {
+      "taille": "petite",
+      "prix": 1500
+     },
+     {
+      "taille": "grande",
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Crêpe spéciale",
+    "photo": "crepe-fruits",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gaufres",
+  "univers": "sucre",
+  "titre": "Gaufres",
+  "plats": [
+   {
+    "nom": "Gaufre Nutella",
+    "photo": "gaufre-chocolat",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Gaufre sucre",
+    "photo": "gaufre-sucre",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Gaufre spéciale",
+    "photo": "gaufre-fraises",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "glaces",
+  "univers": "sucre",
+  "titre": "Glaces et milkshakes",
+  "plats": [
+   {
+    "nom": "1 boule de glace",
+    "photo": "glace-1",
+    "prix": [
+     {
+      "prix": 500
+     }
+    ]
+   },
+   {
+    "nom": "Coupe de 2 boules",
+    "photo": "glace-2",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Coupe de 3 boules",
+    "photo": "glace-3",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Coupe spéciale",
+    "photo": "glace-speciale",
+    "detail": "fraise, vanille, chocolat, café, américain, caramel, mangue, menthe, citron, malaga",
+    "prix": [
+     {
+      "prix": 2500
+     }
+    ]
+   },
+   {
+    "nom": "Milkshake",
+    "photo": "milkshake",
+    "detail": "vanille, chocolat, choco vanille ou fraise",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Milkshake spécial",
+    "photo": "milkshake-chocolat",
+    "detail": "vanille, chocolat, choco vanille ou fraise",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "boissons-chaudes",
+  "univers": "boisson",
+  "titre": "Boissons chaudes",
+  "plats": [
+   {
+    "nom": "Nescafé stick ou thé Lipton",
+    "photo": "the",
+    "prix": [
+     {
+      "prix": 500
+     }
+    ]
+   },
+   {
+    "nom": "Thé parfumé",
+    "photo": "the-parfume",
+    "detail": "menthe, fruit rouge, citron noir ou gingembre",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Thé libanais",
+    "photo": "the-libanais",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Cappuccino",
+    "photo": "cappuccino",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Chocolat chaud",
+    "photo": "chocolat-chaud",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Café au lait",
+    "photo": "cafe-lait",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Café turc",
+    "photo": "cafe-turc",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Nespresso",
+    "photo": "expresso",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jus",
+  "univers": "boisson",
+  "titre": "Jus et cocktails sans alcool",
+  "plats": [
+   {
+    "nom": "Jus nature d'agrumes et sirops",
+    "photo": "jus-agrumes",
+    "detail": "orange, pamplemousse, gingembre ou bissap",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Jus nature de fruits",
+    "photo": "jus-ananas",
+    "detail": "ananas, pomme ou mangue",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Jus d'avocat au miel et lait",
+    "photo": "jus-avocat",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Jus de banane au miel et lait",
+    "photo": "jus-banane",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Jus de fraise au miel et lait",
+    "photo": "jus-fraise",
+    "prix": [
+     {
+      "prix": 3000
+     }
+    ]
+   },
+   {
+    "nom": "Jus de citron à la menthe et miel",
+    "photo": "citron-menthe",
+    "prix": [
+     {
+      "prix": 2000
+     }
+    ]
+   },
+   {
+    "nom": "Frisco",
+    "photo": "frisco",
+    "detail": "menthe, grenadine ou orange",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "boissons-fraiches",
+  "univers": "boisson",
+  "titre": "Boissons fraîches",
+  "plats": [
+   {
+    "nom": "Eau minérale 0,5 l",
+    "photo": "eau",
+    "prix": [
+     {
+      "prix": 500
+     }
+    ]
+   },
+   {
+    "nom": "Eau minérale 1,5 l",
+    "photo": "eau",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Perrier",
+    "photo": "eau-gazeuse",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   },
+   {
+    "nom": "Freez, Laziza ou Bavaria",
+    "photo": "malt",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Sucrerie en canette",
+    "photo": "cola",
+    "detail": "Coca-Cola, Fanta, Sprite ou Orangina",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Sucrerie en bouteille",
+    "photo": "cola-bouteille",
+    "detail": "Pepsi, Fanta, Seven Up, Vimto ou Ivorio",
+    "prix": [
+     {
+      "prix": 500
+     }
+    ]
+   },
+   {
+    "nom": "Boisson énergétique",
+    "photo": "energie",
+    "detail": "Codys Energy ou Bazooka",
+    "prix": [
+     {
+      "prix": 1000
+     }
+    ]
+   },
+   {
+    "nom": "Red Bull",
+    "photo": "energie",
+    "prix": [
+     {
+      "prix": 1500
+     }
+    ]
+   }
+  ]
+ }
+]
