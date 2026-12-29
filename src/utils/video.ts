@@ -1,5 +1,7 @@
 /** Lit une vidéo « couleurs en haut, transparence en bas » (rendu-3d/video.sh) et la recompose sur un canvas transparent. La puce vidéo décode, la carte graphique assemble : rien à faire image par image pour le processeur, même sur téléphone. */
 const COTE = 720
+/** À augmenter quand une vidéo est réencodée : les navigateurs gardent l'ancienne 7 jours. */
+const VERSION = 2
 /** Part du défilement où le film est fini : la suite laisse voir le résultat. */
 const FIN = 0.92
 /** Temps (s) que met le film à rattraper le doigt : il glisse au lieu de sauter. */
@@ -59,7 +61,7 @@ export type Video = ReturnType<typeof chargerVideo>
 /** `surImage` reçoit l'avancement (0 à 1) à chaque image et renvoie la force de la vapeur. `surEchec` : vidéo illisible. */
 export function chargerVideo(film: string, toile: HTMLCanvasElement, surImage: (p: number) => number, surEchec: () => void) {
   const video = document.createElement('video')
-  Object.assign(video, { muted: true, playsInline: true, preload: 'auto', src: `${import.meta.env.BASE_URL}film/${film}.mp4` })
+  Object.assign(video, { muted: true, playsInline: true, preload: 'auto', src: `${import.meta.env.BASE_URL}film/${film}.mp4?v=${VERSION}` })
   video.className = 'absolute size-px opacity-0'
   video.setAttribute('aria-hidden', 'true')
   toile.after(video)
