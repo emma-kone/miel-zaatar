@@ -1,7 +1,7 @@
 import { FROMAGES, GARNITURES, PIZZAS, SAUCES, type Garniture, type Pizza, type Recette, type Taille } from '@/constants/pizzas'
 
 const adresses = (fichiers: Record<string, unknown>) => Object.fromEntries(Object.entries(fichiers).map(([chemin, url]) => [chemin.split('/').pop()!.replace('.webp', ''), url as string]))
-const BASES = adresses(import.meta.glob('@/assets/pizza/bases/*.webp', { eager: true, query: '?url', import: 'default' }))
+export const BASES = adresses(import.meta.glob('@/assets/pizza/bases/*.webp', { eager: true, query: '?url', import: 'default' }))
 const MORCEAUX = adresses(import.meta.glob('@/assets/pizza/morceaux/*.webp', { eager: true, query: '?url', import: 'default' }))
 /** Les pizzas de la carte, calculées entières : le nom du fichier est le champ `photo` du plat. */
 export const ENTIERES = adresses(import.meta.glob('@/assets/pizza/entieres/*.webp', { eager: true, query: '?url', import: 'default' }))
@@ -45,6 +45,22 @@ export function charger(url: string) {
 const nomBase = ({ sauce, fromage }: Recette) => (sauce ? `base-${sauce}${fromage ? '-fromage' : ''}` : fromage ? 'base-tomate-fromage' : 'base-nue')
 export const images = (recette: Recette) => Promise.all([BASES[nomBase(recette)], ...recette.garnitures.map(g => MORCEAUX[g])].map(charger))
 
+/** La pizza sur une toile, entière ou faite de deux moitiés, prête pour sa boîte. `echelle` : sa taille à l'écran avant l'emballage. */
+export async function photographier(recettes: Recette[], echelle: number) {
+  const toile = document.createElement('canvas'), ctx = toile.getContext('2d')!, C = toile.width = toile.height = 1000
+  for (const [i, recette] of recettes.entries()) {
+    const entiere = ENTIERES[reconnaitre(recette)?.photo ?? ''], face = document.createElement('canvas')
+    face.width = face.height = C
+    if (entiere) face.getContext('2d')!.drawImage(await charger(entiere), 0, 0, C, C)
+    else dessinerPizza(face.getContext('2d')!, recette, await images(recette))
+    const l = C / recettes.length
+    ctx.drawImage(face, i * l, 0, l, C, i * l, 0, l, C)
+  }
+  return { toile, largeur: LARGEUR_SCENE, aplat: true, depart: { largeur: LARGEUR_SCENE / echelle, centre: 0 } }
+}
+
+/** Largeur couverte par une image de pizza, dans les unités de la scène 3D. */
+const LARGEUR_SCENE = 3.36
 const ANGLE_OR = Math.PI * (3 - Math.sqrt(5))
 const RAYON = 0.3, TAILLE_MORCEAU = 0.205, DUREE = 420, CADENCE = 34
 export const DUREE_CHUTE = DUREE + 17 * CADENCE

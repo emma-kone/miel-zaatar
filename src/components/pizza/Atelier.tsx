@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { PIZZAS, type Pizza, type Recette, type Taille } from '@/constants/pizzas'
+import { useSelection } from '@/hooks/useSelection'
+import type { Selection } from '@/utils/personnaliser'
 import { Catalogue } from './Catalogue'
 import { Compositeur } from './Compositeur'
 import { Moities } from './Moities'
@@ -11,11 +13,12 @@ const MODES = [
 ] as const
 
 /** Trois façons de commander une pizza, qui partagent la même taille et la même recette. */
-export function Atelier() {
+export function Atelier({ selection }: { selection?: Selection }) {
   const haut = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<(typeof MODES)[number]['id']>('catalogue')
   const [taille, setTaille] = useState<Taille>('moyenne')
   const [recette, setRecette] = useState<Recette>(PIZZAS[0].recette)
+  useSelection(selection, plat => { setRecette(PIZZAS.find(p => p.nom === plat)!.recette); setMode('composer') })
   const personnaliser = (pizza: Pizza) => { setRecette(pizza.recette); setMode('composer'); haut.current?.scrollIntoView() }
 
   return (
