@@ -56,6 +56,14 @@
 @keyframes prix-change { from { transform: translateY(.25em) scale(1.12); } }
 .prix-change { animation: prix-change .35s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .prix-change { animation: none; } }
+@keyframes note { from { opacity: 0; transform: translateY(.4em) rotate(-3deg); } }
+.note { animation: note .3s ease-out; }
+@keyframes repere { from { opacity: 0; translate: -10px -50%; } }
+.repere { animation: repere .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+/* Une assiette qu'on pose sur la table */
+@keyframes pose { from { opacity: 0; scale: 1.18; translate: 0 -1.2rem; } }
+.pose { animation: pose .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .note, .repere, .pose { animation: none; } }
 @keyframes derive { from { object-position: 50% 30%; } to { object-position: 50% 70%; } }
 
 /* Le bord festonné d'un napperon : la section du dessus (couleur --bord) déborde en arrondis sur celle-ci. */
@@ -89,3 +97,13 @@
 @utility champ {
   @apply min-h-12 w-full rounded-xl border border-border bg-card px-4 py-2.5 text-base text-card-foreground;
 }
+
+/* Le reçu : bord dentelé, sortie de l'imprimante, coup de tampon */
+@keyframes impression { from { transform: translateY(calc(-100% + 15px)); } }
+@keyframes tampon { from { opacity: 0; transform: rotate(-6deg) scale(1.9); } }
+.recu {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 16px 100%;
+  animation: impression 1.6s cubic-bezier(.77, 0, .175, 1);
+}
+.tampon { transform: rotate(-6deg); animation: tampon .28s cubic-bezier(.2, .8, .2, 1) 1.5s backwards; }
+@media (prefers-reduced-motion: reduce) { .recu, .tampon { animation: none; } }

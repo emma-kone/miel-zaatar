@@ -5,6 +5,7 @@ import { LignePlat } from '@/components/carte/LignePlat'
 import { TuileRubrique } from '@/components/carte/TuileRubrique'
 import { CARTE, type Rubrique, type Univers } from '@/constants/carte'
 import { normaliser } from '@/utils/format'
+import { lienAtelier } from '@/utils/personnaliser'
 
 const UNIVERS: [Univers, string][] = [['sale', 'Salé'], ['sucre', 'Sucré'], ['boisson', 'Boissons']]
 const FILTRES: [Univers | '', string][] = [['', 'Tout'], ...UNIVERS]
@@ -66,6 +67,6 @@ export function Carte() {
 const Listes = ({ rubriques }: { rubriques: Rubrique[] }) => rubriques.map(({ id, titre, plats }) => (
   <section key={id} aria-labelledby={`t-${id}`} className="pt-8 print:pt-3">
     <h2 id={`t-${id}`} className="text-3xl text-cerise md:text-4xl"><Link to={`/carte/${id}`} className="underline-offset-8 hover:underline">{titre}</Link></h2>
-    <ul className="mt-3 grid gap-x-12 lg:grid-cols-2 print:mt-1 print:grid-cols-2">{plats.map(p => <LignePlat key={p.nom} {...p} />)}</ul>
+    <ul className="mt-3 grid gap-x-12 lg:grid-cols-2 print:mt-1 print:grid-cols-2">{plats.map(p => <LignePlat key={p.nom} {...p} atelier={lienAtelier(id, p.nom)} />)}</ul>
   </section>
 ))
