@@ -1,5 +1,5 @@
 import { RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { francs } from '@/utils/format'
 
 /*
@@ -15,13 +15,19 @@ type Props = {
   resume: [nom: string, valeur: string][]
   total: string
   action: string
-  /** Une fois la commande transmise : le tampon et ce qu'il reste à faire. */
-  tampon?: { mot: string; texte: string }
+  /** Le tampon, et ce qu'il reste à faire. */
+  tampon: { mot: string; texte: string }
 }
 
-/** Le reçu sort de l'imprimante à l'arrivée ; son bouton valide le formulaire qui l'entoure. */
+/** Le reçu sort de l'imprimante dès qu'il est affiché, donc une fois la commande validée ; son bouton valide le formulaire qui l'entoure. */
 export function ReceiptCheckout({ enseigne, mention, date, articles, resume, total, action, tampon }: Props) {
   const [tirage, setTirage] = useState(0)
+  // WhatsApp s'ouvre par-dessus : le reçu ressort au retour du client, pour qu'il le voie
+  useEffect(() => {
+    const revenir = () => { if (document.visibilityState === 'visible') { setTirage(n => n + 1); document.removeEventListener('visibilitychange', revenir) } }
+    document.addEventListener('visibilitychange', revenir)
+    return () => document.removeEventListener('visibilitychange', revenir)
+  }, [])
   return (
     <div className="mx-auto w-full max-w-[27rem] font-mono font-semibold text-[#242225]">
       <div aria-hidden className="relative z-[2] h-20 rounded-2xl border border-[#c5c3c6] bg-[linear-gradient(180deg,#efedf0,#a09fa1_5%,#f2f1f1_12%,#c9c8ca_26%,#99999d_56%,#b4b3b6_90%,#8d8b8e)] shadow-[0_3px_3px_#0005,0_16px_27px_#09020d40,inset_0_0_0_5px_#ffffff38,inset_0_1px_2px_2px_#fff9]">
@@ -48,7 +54,7 @@ export function ReceiptCheckout({ enseigne, mention, date, articles, resume, tot
           </dl>
           <button className="bouton-plein mt-4 w-full rounded-lg font-sans">{action}</button>
           <div role="status" className="text-center text-sm">
-            {tampon && <><strong className="tampon mx-auto mt-5 table rounded border-[3px] border-current px-3 py-1 font-sans text-xl font-extrabold text-persil-vif">{tampon.mot}</strong><span className="mt-3 block">{tampon.texte}</span></>}
+            <strong className="tampon mx-auto mt-5 table rounded border-[3px] border-current px-3 py-1 font-sans text-xl font-extrabold text-persil-vif">{tampon.mot}</strong><span className="mt-3 block">{tampon.texte}</span>
           </div>
         </article>
       </div>

@@ -1,5 +1,5 @@
 import { Bike, Plus, ShoppingBag, Utensils } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { PhotoPlat } from '@/components/carte/PhotoPlat'
 import { Annulation } from '@/components/commande/Annulation'
@@ -18,7 +18,7 @@ const MODES = [
 ] as const
 const AUTRE = 'Autre quartier'
 
-/** La commande à relire, à compléter et à envoyer. */
+/** La commande à relire, à compléter et à valider ; le reçu sort une fois la commande validée. */
 export function Commande() {
   const { lignes, nombre, total, ajouter, vider } = useCommande()
   const [mode, setMode] = useState<(typeof MODES)[number]['nom']>('Sur place')
@@ -26,8 +26,8 @@ export function Commande() {
   const [repere, setRepere] = useState('')
   const [heure, setHeure] = useState('')
   const [note, setNote] = useState('')
-  const [envoye, setEnvoye] = useState('')
-  const [date] = useState(() => new Date().toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }))
+  const [validation, setValidation] = useState({ message: '', date: '' })
+  const cote = useRef<HTMLElement>(null)
 
   const livraison = mode === 'Livraison', frais = livraison ? tarifLivraison(quartier) : 0
   const montant = `${francs(total + (frais ?? 0))} F`, tarif = frais ? `${francs(frais)} F` : 'à confirmer'
@@ -41,9 +41,18 @@ export function Commande() {
     `Total : ${montant}${livraison && !frais ? ' + livraison' : ''}`,
   ].filter((l, i) => l || i === lignes.length + 1).join('\n')
 
+  // le reçu vaut pour la commande validée : la moindre modification le retire
+  const validee = validation.message === message
+  const resume: [string, string][] = [...(livraison ? [['Sous-total', `${francs(total)} F`], ['Livraison', quartier ? tarif : 'selon le quartier']] as [string, string][] : [['Retrait', mode] as [string, string]]), ['Pour', heure || 'dès que possible']]
+
+  useEffect(() => { if (validation.message) { cote.current?.focus({ preventScroll: true }); cote.current?.scrollIntoView({ block: innerWidth < 1024 ? 'start' : 'nearest' }) } }, [validation])
   useEffect(() => { if (!nombre) scrollTo(0, 0) }, [nombre])
 
-  const envoyer = (e: React.FormEvent) => { e.preventDefault(); ouvrirWhatsApp(message); setEnvoye(message) }
+  const valider = (e: React.FormEvent) => {
+    e.preventDefault()
+    ouvrirWhatsApp(message)
+    if (!validee) setValidation({ message, date: new Date().toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) })
+  }
 
   if (!nombre) return (
     <div id="contenu" className="mx-auto min-h-[70dvh] max-w-3xl px-5 pb-20 pt-32 md:pt-44">
@@ -57,7 +66,7 @@ export function Commande() {
   return (
     <div id="contenu" className="mx-auto max-w-7xl px-5 pb-20 pt-28 md:px-10 md:pt-36">
       <h1 className="text-5xl md:text-7xl">Votre commande</h1>
-      <form id="commande" onSubmit={envoyer} className="mt-6 grid items-start gap-x-14 gap-y-12 md:mt-10 lg:grid-cols-[1.35fr_1fr]">
+      <form id="commande" onSubmit={valider} className="mt-6 grid items-start gap-x-14 gap-y-12 md:mt-10 lg:grid-cols-[1.35fr_1fr]">
         <div className="space-y-12">
           <section aria-label="Articles">
             <Annulation />
@@ -103,12 +112,20 @@ export function Commande() {
           </div>
         </div>
 
-        <aside aria-label="Reçu et envoi" className="rounded-[2rem] bg-cerise px-3 pb-4 pt-6 sm:px-6 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
-          <ReceiptCheckout enseigne={NOM} mention="Yamoussoukro" date={date} total={montant} action={envoye === message ? 'Rouvrir WhatsApp' : 'Envoyer sur WhatsApp'}
-            articles={lignes.map(l => { const { titre, details, aConfirmer } = lireLigne(l); return { nom: titre, detail: [details, aConfirmer && 'prix à confirmer'].filter(Boolean).join(', '), quantite: l.quantite, prix: l.prix } })}
-            resume={[...(livraison ? [['Sous-total', `${francs(total)} F`], ['Livraison', quartier ? tarif : 'selon le quartier']] as [string, string][] : [['Retrait', mode] as [string, string]]), ['Pour', heure || 'dès que possible']]}
-            tampon={envoye === message ? { mot: 'Commande prête', texte: 'Dans WhatsApp, appuyez sur Envoyer pour la transmettre.' } : undefined} />
-          <p className="mx-auto max-w-sm px-3 pt-1 text-center text-sm text-creme">{MENTION_DEMO}</p>
+        <aside ref={cote} tabIndex={-1} aria-label={validee ? 'Votre reçu' : 'Récapitulatif'} className="scroll-mt-24 rounded-[2rem] bg-cerise px-3 pb-4 pt-6 outline-none sm:px-6 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
+          {validee
+            ? <ReceiptCheckout enseigne={NOM} mention="Yamoussoukro" date={validation.date} total={montant} resume={resume} action="Rouvrir WhatsApp" tampon={{ mot: 'Commande validée', texte: 'Dans WhatsApp, appuyez sur Envoyer pour la transmettre au restaurant.' }}
+              articles={lignes.map(l => { const { titre, details, aConfirmer } = lireLigne(l); return { nom: titre, detail: [details, aConfirmer && 'prix à confirmer'].filter(Boolean).join(', '), quantite: l.quantite, prix: l.prix } })} />
+            : <div className="px-3 text-creme">
+              <h2 className="text-3xl">Récapitulatif</h2>
+              <dl className="mt-4 text-lg">
+                {[['Articles', String(nombre)], ...resume].map(([nom, valeur]) => <div key={nom} className="flex justify-between gap-4 border-b border-creme/25 py-2.5"><dt>{nom}</dt><dd className="text-right font-semibold tabular-nums">{valeur}</dd></div>)}
+                <div className="flex items-baseline justify-between gap-4 pt-4 font-titre text-3xl"><dt>Total</dt><dd className="tabular-nums">{montant}</dd></div>
+              </dl>
+              <button className="bouton-clair mt-6 w-full text-lg">Valider la commande</button>
+              <p className="mt-3 text-center text-balance">{validation.message ? 'Vous avez modifié votre commande : validez-la à nouveau pour obtenir le bon reçu.' : 'WhatsApp s\'ouvre avec votre commande, et votre reçu sort.'}</p>
+            </div>}
+          <p className="mx-auto max-w-sm px-3 pt-3 text-center text-sm text-creme">{MENTION_DEMO}</p>
         </aside>
       </form>
     </div>
